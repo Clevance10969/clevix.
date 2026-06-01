@@ -24,14 +24,9 @@ main{padding:30px 5%}
 .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .section-title{font-size:1.4rem;font-weight:700}
 .section-count{color:#6b6b7b;font-size:0.85rem}
-.carousel{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:10px;align-items:flex-start}
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:10px}
 .carousel::-webkit-scrollbar{display:none}
-
-/* DETAILS / SUMMARY FOR INLINE PLAYER */
-details{flex:0 0 180px;min-width:180px}
-details > summary{list-style:none;cursor:pointer;width:100%}
-details > summary::-webkit-details-marker{display:none}
-.movie-card{width:180px;cursor:pointer;transition:transform 0.2s}
+.movie-card{flex:0 0 180px;cursor:pointer;transition:transform 0.2s;text-decoration:none;color:#fff}
 .movie-card:hover{transform:scale(1.05)}
 .movie-poster{width:180px;height:270px;border-radius:8px;overflow:hidden;position:relative;background:#1e1e2e}
 .movie-poster img{width:100%;height:100%;object-fit:cover}
@@ -43,21 +38,27 @@ details > summary::-webkit-details-marker{display:none}
 .movie-info{padding:8px 2px}
 .movie-title{font-size:0.85rem;font-weight:600;line-height:1.2;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .movie-meta{font-size:0.75rem;color:#6b6b7b}
-
-/* INLINE PLAYER */
-.movie-player{display:none;width:180px;margin-top:10px}
-details[open] .movie-player{display:block}
-.movie-player iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:8px;background:#000}
-
-/* GRID VIEW */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
-.grid details{flex:none;min-width:auto}
-
 .pills{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
 .pill{padding:8px 16px;background:#12121a;border:1px solid #2a2a3a;color:#a0a0b0;border-radius:20px;font-family:inherit;font-weight:600;font-size:0.85rem;cursor:pointer;text-decoration:none}
 .pill:hover,.pill.active{background:#e50914;color:#fff;border-color:#e50914}
 footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6b7b;font-size:0.8rem}
-@media(max-width:768px){.nav-links{display:none}.hero h1{font-size:2rem}details,.movie-card,.movie-poster{flex:0 0 140px;min-width:140px;width:140px}.movie-poster{height:210px}}
+
+/* FULL SCREEN VIDEO PLAYER */
+.player-overlay{position:fixed;inset:0;background:#000;z-index:1000;display:none;flex-direction:column}
+.player-overlay.active{display:flex}
+.player-header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:linear-gradient(180deg,rgba(0,0,0,0.9) 0%,transparent 100%);position:absolute;top:0;left:0;right:0;z-index:10}
+.player-logo{font-size:1.2rem;font-weight:900;color:#e50914}
+.player-close{background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;width:40px;height:40px;border-radius:50%;transition:background 0.2s}
+.player-close:hover{background:rgba(255,255,255,0.1)}
+.player-stage{flex:1;display:flex;align-items:center;justify-content:center;background:#000;position:relative}
+.player-stage iframe{width:100%;height:100%;border:none;position:absolute;inset:0}
+.player-info{padding:20px 5%;background:#0a0a0f;border-top:1px solid #2a2a3a}
+.player-info h2{font-size:1.3rem;margin-bottom:6px}
+.player-info p{color:#a0a0b0;font-size:0.9rem;margin-bottom:4px}
+.player-desc{color:#6b6b7b;font-size:0.85rem;margin-top:8px;line-height:1.5}
+
+@media(max-width:768px){.nav-links{display:none}.hero h1{font-size:2rem}.movie-card{flex:0 0 140px}.movie-poster{width:140px;height:210px}}
 </style>
 <base target="_blank">
 </head>
@@ -101,9 +102,7 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 </div>
 <div class="carousel">
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="TheGeneral" data-title="The General" data-year="1926" data-creator="Buster Keaton" data-desc="A railroad engineer rescues his locomotive from Union spies.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheGeneral" alt="The General" loading="lazy">
 <div class="movie-year">1926</div>
@@ -115,15 +114,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Buster Keaton</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/TheGeneral" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="SafetyLast" data-title="Safety Last" data-year="1923" data-creator="Harold Lloyd" data-desc="A clerk organizes a stunt climbing a tall building.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/SafetyLast" alt="Safety Last" loading="lazy">
 <div class="movie-year">1923</div>
@@ -135,15 +127,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Harold Lloyd</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/SafetyLast" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="TheMarkOfZorro" data-title="The Mark of Zorro" data-year="1920" data-creator="Douglas Fairbanks" data-desc="A fop is secretly the vigilante Zorro.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheMarkOfZorro" alt="The Mark of Zorro" loading="lazy">
 <div class="movie-year">1920</div>
@@ -155,15 +140,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Douglas Fairbanks</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/TheMarkOfZorro" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="nosferatu1922" data-title="Nosferatu" data-year="1922" data-creator="F.W. Murnau" data-desc="A vampire count seeks a new residence.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/nosferatu1922" alt="Nosferatu" loading="lazy">
 <div class="movie-year">1922</div>
@@ -175,15 +153,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">F.W. Murnau</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/nosferatu1922" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="TheLostWorld" data-title="The Lost World" data-year="1925" data-creator="Harry Hoyt" data-desc="An expedition finds dinosaurs on a plateau.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheLostWorld" alt="The Lost World" loading="lazy">
 <div class="movie-year">1925</div>
@@ -195,15 +166,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Harry Hoyt</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/TheLostWorld" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="ThePhantomOfTheOpera" data-title="The Phantom of the Opera" data-year="1925" data-creator="Rupert Julian" data-desc="A disfigured composer loves an opera singer.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/ThePhantomOfTheOpera" alt="The Phantom of the Opera" loading="lazy">
 <div class="movie-year">1925</div>
@@ -215,11 +179,6 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Rupert Julian</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/ThePhantomOfTheOpera" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
 </div>
 </div>
@@ -231,9 +190,7 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 </div>
 <div class="carousel">
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="superman_the_mechanical_monsters" data-title="Superman: Mechanical Monsters" data-year="1941" data-creator="Fleischer Studios" data-desc="Superman vs a mad scientist with robots.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/superman_the_mechanical_monsters" alt="Superman" loading="lazy">
 <div class="movie-year">1941</div>
@@ -245,15 +202,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Fleischer Studios</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/superman_the_mechanical_monsters" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="BettyBoopMinnieTheMoocher" data-title="Betty Boop: Minnie the Moocher" data-year="1932" data-creator="Max Fleischer" data-desc="Betty Boop runs away and meets a singing walrus.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/BettyBoopMinnieTheMoocher" alt="Betty Boop" loading="lazy">
 <div class="movie-year">1932</div>
@@ -265,15 +215,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Max Fleischer</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/BettyBoopMinnieTheMoocher" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="Popeye_the_Sailor_Meets_Sindbad_the_Sailor" data-title="Popeye Meets Sindbad" data-year="1936" data-creator="Fleischer Studios" data-desc="Popeye battles Sindbad the Sailor.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/Popeye_the_Sailor_Meets_Sindbad_the_Sailor" alt="Popeye" loading="lazy">
 <div class="movie-year">1936</div>
@@ -285,15 +228,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Fleischer Studios</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/Popeye_the_Sailor_Meets_Sindbad_the_Sailor" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="felix_the_cat" data-title="Felix the Cat" data-year="1920" data-creator="Pat Sullivan" data-desc="The iconic silent-era cartoon cat.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/felix_the_cat" alt="Felix the Cat" loading="lazy">
 <div class="movie-year">1920</div>
@@ -305,15 +241,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Pat Sullivan</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/felix_the_cat" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="SteamboatWillie" data-title="Steamboat Willie" data-year="1928" data-creator="Walt Disney" data-desc="Mickey Mouses debut as a steamboat pilot.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/SteamboatWillie" alt="Steamboat Willie" loading="lazy">
 <div class="movie-year">1928</div>
@@ -325,15 +254,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Walt Disney</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/SteamboatWillie" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="TheSkeletonDance" data-title="The Skeleton Dance" data-year="1929" data-creator="Walt Disney" data-desc="Dancing skeletons in a graveyard.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheSkeletonDance" alt="The Skeleton Dance" loading="lazy">
 <div class="movie-year">1929</div>
@@ -345,11 +267,6 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Walt Disney</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/TheSkeletonDance" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
 </div>
 </div>
@@ -361,9 +278,7 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 </div>
 <div class="carousel">
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="DetroitDreamCruise1999" data-title="Detroit Dream Cruise 1999" data-year="1999" data-creator="Detroit Historical" data-desc="The worlds largest one-day car show.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/DetroitDreamCruise1999" alt="Detroit Dream Cruise" loading="lazy">
 <div class="movie-year">1999</div>
@@ -375,15 +290,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Detroit Historical</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/DetroitDreamCruise1999" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="HotRodGang1958" data-title="Hot Rod Gang" data-year="1958" data-creator="American International" data-desc="A singer gets mixed up with a hot rod gang.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/HotRodGang1958" alt="Hot Rod Gang" loading="lazy">
 <div class="movie-year">1958</div>
@@ -395,15 +303,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">American International</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/HotRodGang1958" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="The_Beautiful_Dream_The_Ford_Rotunda" data-title="Ford Rotunda" data-year="1962" data-creator="Ford Motor" data-desc="Fords iconic automotive display center.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/The_Beautiful_Dream_The_Ford_Rotunda" alt="Ford Rotunda" loading="lazy">
 <div class="movie-year">1962</div>
@@ -415,15 +316,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Ford Motor</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/The_Beautiful_Dream_The_Ford_Rotunda" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="GM_around_the_world" data-title="GM Around the World" data-year="1957" data-creator="General Motors" data-desc="GMs global automotive operations.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/GM_around_the_world" alt="GM Around the World" loading="lazy">
 <div class="movie-year">1957</div>
@@ -435,15 +329,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">General Motors</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/GM_around_the_world" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="1956_Chevrolet_Sponsored_Film" data-title="1956 Chevrolet" data-year="1956" data-creator="Chevrolet" data-desc="Chevrolets vision of the automotive future.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/1956_Chevrolet_Sponsored_Film" alt="1956 Chevrolet" loading="lazy">
 <div class="movie-year">1956</div>
@@ -455,15 +342,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Chevrolet</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/1956_Chevrolet_Sponsored_Film" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="The_Magic_of_Ford" data-title="The Magic of Ford" data-year="1961" data-creator="Ford Motor" data-desc="Ford manufacturing and innovation.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/The_Magic_of_Ford" alt="The Magic of Ford" loading="lazy">
 <div class="movie-year">1961</div>
@@ -475,11 +355,6 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Ford Motor</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/The_Magic_of_Ford" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
 </div>
 </div>
@@ -491,9 +366,7 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 </div>
 <div class="carousel">
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="Metropolisrestored" data-title="Metropolis" data-year="1927" data-creator="Fritz Lang" data-desc="A futuristic city divided by class.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/Metropolisrestored" alt="Metropolis" loading="lazy">
 <div class="movie-year">1927</div>
@@ -505,15 +378,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Fritz Lang</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/Metropolisrestored" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="night_of_the_living_dead" data-title="Night of the Living Dead" data-year="1968" data-creator="George Romero" data-desc="Survivors hide from zombies in a farmhouse.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/night_of_the_living_dead" alt="Night of the Living Dead" loading="lazy">
 <div class="movie-year">1968</div>
@@ -525,15 +391,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">George Romero</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/night_of_the_living_dead" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="HisGirlFriday" data-title="His Girl Friday" data-year="1940" data-creator="Howard Hawks" data-desc="An editor tries to stop his ex-wife from remarrying.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/HisGirlFriday" alt="His Girl Friday" loading="lazy">
 <div class="movie-year">1940</div>
@@ -545,15 +404,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Howard Hawks</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/HisGirlFriday" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="CC_1925_The_Gold_Rush" data-title="The Gold Rush" data-year="1925" data-creator="Charlie Chaplin" data-desc="A prospector seeks gold and finds love in Alaska.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/CC_1925_The_Gold_Rush" alt="The Gold Rush" loading="lazy">
 <div class="movie-year">1925</div>
@@ -565,15 +417,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Charlie Chaplin</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/CC_1925_The_Gold_Rush" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="Sunrise1927" data-title="Sunrise" data-year="1927" data-creator="F.W. Murnau" data-desc="A farmer is tempted by a city woman.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/Sunrise1927" alt="Sunrise" loading="lazy">
 <div class="movie-year">1927</div>
@@ -585,15 +430,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">F.W. Murnau</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/Sunrise1927" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="TheCabinetOfDr.Caligari1919" data-title="The Cabinet of Dr Caligari" data-year="1920" data-creator="Robert Wiene" data-desc="A hypnotist and his sleepwalker commit murders.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheCabinetOfDr.Caligari1919" alt="The Cabinet of Dr Caligari" loading="lazy">
 <div class="movie-year">1920</div>
@@ -605,11 +443,6 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Robert Wiene</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/TheCabinetOfDr.Caligari1919" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
 </div>
 </div>
@@ -621,9 +454,7 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 </div>
 <div class="carousel">
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="NASA_Apollo_11" data-title="Apollo 11" data-year="1969" data-creator="NASA" data-desc="The historic moon landing mission footage.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/NASA_Apollo_11" alt="Apollo 11" loading="lazy">
 <div class="movie-year">1969</div>
@@ -635,15 +466,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">NASA</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/NASA_Apollo_11" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="Prelinger_PanamaCanal" data-title="The Panama Canal" data-year="1913" data-creator="Prelinger Archives" data-desc="Construction of the Panama Canal.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/Prelinger_PanamaCanal" alt="The Panama Canal" loading="lazy">
 <div class="movie-year">1913</div>
@@ -655,15 +479,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">Prelinger Archives</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/Prelinger_PanamaCanal" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="TheWorldAtWar" data-title="The World at War" data-year="1942" data-creator="US Government" data-desc="WWII documentary series.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheWorldAtWar" alt="The World at War" loading="lazy">
 <div class="movie-year">1942</div>
@@ -675,15 +492,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">US Government</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/TheWorldAtWar" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="Prelinger_DuckAndCover" data-title="Duck and Cover" data-year="1952" data-creator="US Civil Defense" data-desc="Cold War civil defense with Bert the Turtle.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/Prelinger_DuckAndCover" alt="Duck and Cover" loading="lazy">
 <div class="movie-year">1952</div>
@@ -695,15 +505,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">US Civil Defense</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/Prelinger_DuckAndCover" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="NASA_Skylab" data-title="Skylab" data-year="1973" data-creator="NASA" data-desc="Americas first space station.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/NASA_Skylab" alt="Skylab" loading="lazy">
 <div class="movie-year">1973</div>
@@ -715,15 +518,8 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">NASA</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/NASA_Skylab" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
-<details>
-<summary>
-<div class="movie-card">
+<div class="movie-card" data-id="NASA_Moonwalk_One" data-title="Moonwalk One" data-year="1970" data-creator="NASA" data-desc="The definitive Apollo 11 documentary.">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/NASA_Moonwalk_One" alt="Moonwalk One" loading="lazy">
 <div class="movie-year">1970</div>
@@ -735,11 +531,6 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-meta">NASA</div>
 </div>
 </div>
-</summary>
-<div class="movie-player">
-<iframe src="https://archive.org/embed/NASA_Moonwalk_One" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
-</div>
-</details>
 
 </div>
 </div>
@@ -751,5 +542,55 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <p>Clevix - Powered by Internet Archive</p>
 <p>All films are Public Domain or Creative Commons</p>
 </footer>
+
+<!-- FULL SCREEN PLAYER OVERLAY -->
+<div class="player-overlay" id="playerOverlay">
+<div class="player-header">
+<div class="player-logo">CLEVIX</div>
+<button class="player-close" id="playerClose">&#10005;</button>
+</div>
+<div class="player-stage" id="playerStage"></div>
+<div class="player-info" id="playerInfo"></div>
+</div>
+
+<script>
+(function(){
+  var overlay = document.getElementById('playerOverlay');
+  var stage = document.getElementById('playerStage');
+  var info = document.getElementById('playerInfo');
+  var closeBtn = document.getElementById('playerClose');
+
+  function openPlayer(id, title, year, creator, desc) {
+    stage.innerHTML = '<iframe src="https://archive.org/embed/' + id + '" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>';
+    info.innerHTML = '<h2>' + title + ' <span style="color:#6b6b7b;font-weight:400">(' + year + ')</span></h2><p>' + creator + '</p><p class="player-desc">' + desc + '</p>';
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePlayer() {
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+    stage.innerHTML = '';
+  }
+
+  // Attach click handlers to all movie cards
+  var cards = document.querySelectorAll('.movie-card');
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].addEventListener('click', function(e) {
+      var id = this.getAttribute('data-id');
+      var title = this.getAttribute('data-title');
+      var year = this.getAttribute('data-year');
+      var creator = this.getAttribute('data-creator');
+      var desc = this.getAttribute('data-desc');
+      openPlayer(id, title, year, creator, desc);
+    });
+  }
+
+  closeBtn.addEventListener('click', closePlayer);
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) closePlayer();
+  });
+})();
+</script>
 </body>
 </html>
