@@ -24,9 +24,14 @@ main{padding:30px 5%}
 .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .section-title{font-size:1.4rem;font-weight:700}
 .section-count{color:#6b6b7b;font-size:0.85rem}
-.carousel{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:10px}
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:10px;align-items:flex-start}
 .carousel::-webkit-scrollbar{display:none}
-.movie-card{flex:0 0 180px;cursor:pointer;transition:transform 0.2s;text-decoration:none;color:#fff}
+
+/* DETAILS / SUMMARY FOR INLINE PLAYER */
+details{flex:0 0 180px;min-width:180px}
+details > summary{list-style:none;cursor:pointer;width:100%}
+details > summary::-webkit-details-marker{display:none}
+.movie-card{width:180px;cursor:pointer;transition:transform 0.2s}
 .movie-card:hover{transform:scale(1.05)}
 .movie-poster{width:180px;height:270px;border-radius:8px;overflow:hidden;position:relative;background:#1e1e2e}
 .movie-poster img{width:100%;height:100%;object-fit:cover}
@@ -38,14 +43,21 @@ main{padding:30px 5%}
 .movie-info{padding:8px 2px}
 .movie-title{font-size:0.85rem;font-weight:600;line-height:1.2;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .movie-meta{font-size:0.75rem;color:#6b6b7b}
+
+/* INLINE PLAYER */
+.movie-player{display:none;width:180px;margin-top:10px}
+details[open] .movie-player{display:block}
+.movie-player iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:8px;background:#000}
+
+/* GRID VIEW */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+.grid details{flex:none;min-width:auto}
+
 .pills{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
 .pill{padding:8px 16px;background:#12121a;border:1px solid #2a2a3a;color:#a0a0b0;border-radius:20px;font-family:inherit;font-weight:600;font-size:0.85rem;cursor:pointer;text-decoration:none}
 .pill:hover,.pill.active{background:#e50914;color:#fff;border-color:#e50914}
 footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6b7b;font-size:0.8rem}
-.error-box{background:#1e1e2e;border:1px solid #e50914;padding:20px;border-radius:8px;margin:20px 0;color:#fff}
-.error-box h3{color:#e50914;margin-bottom:10px}
-@media(max-width:768px){.nav-links{display:none}.hero h1{font-size:2rem}.movie-card{flex:0 0 140px}.movie-poster{width:140px;height:210px}}
+@media(max-width:768px){.nav-links{display:none}.hero h1{font-size:2rem}details,.movie-card,.movie-poster{flex:0 0 140px;min-width:140px;width:140px}.movie-poster{height:210px}}
 </style>
 <base target="_blank">
 </head>
@@ -81,13 +93,17 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 </div>
 
 <div id="sections">
+
 <div class="section">
 <div class="section-header">
 <div class="section-title">Action & Adventure</div>
 <div class="section-count">6 films</div>
 </div>
 <div class="carousel">
-<a href="https://archive.org/details/TheGeneral" target="_blank" class="movie-card">
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheGeneral" alt="The General" loading="lazy">
 <div class="movie-year">1926</div>
@@ -98,8 +114,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">The General</div>
 <div class="movie-meta">Buster Keaton</div>
 </div>
-</a>
-<a href="https://archive.org/details/SafetyLast" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/TheGeneral" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/SafetyLast" alt="Safety Last" loading="lazy">
 <div class="movie-year">1923</div>
@@ -110,8 +134,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Safety Last</div>
 <div class="movie-meta">Harold Lloyd</div>
 </div>
-</a>
-<a href="https://archive.org/details/TheMarkOfZorro" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/SafetyLast" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheMarkOfZorro" alt="The Mark of Zorro" loading="lazy">
 <div class="movie-year">1920</div>
@@ -122,8 +154,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">The Mark of Zorro</div>
 <div class="movie-meta">Douglas Fairbanks</div>
 </div>
-</a>
-<a href="https://archive.org/details/nosferatu1922" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/TheMarkOfZorro" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/nosferatu1922" alt="Nosferatu" loading="lazy">
 <div class="movie-year">1922</div>
@@ -134,8 +174,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Nosferatu</div>
 <div class="movie-meta">F.W. Murnau</div>
 </div>
-</a>
-<a href="https://archive.org/details/TheLostWorld" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/nosferatu1922" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheLostWorld" alt="The Lost World" loading="lazy">
 <div class="movie-year">1925</div>
@@ -146,8 +194,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">The Lost World</div>
 <div class="movie-meta">Harry Hoyt</div>
 </div>
-</a>
-<a href="https://archive.org/details/ThePhantomOfTheOpera" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/TheLostWorld" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/ThePhantomOfTheOpera" alt="The Phantom of the Opera" loading="lazy">
 <div class="movie-year">1925</div>
@@ -158,7 +214,13 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">The Phantom of the Opera</div>
 <div class="movie-meta">Rupert Julian</div>
 </div>
-</a>
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/ThePhantomOfTheOpera" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
 </div>
 </div>
 
@@ -168,7 +230,10 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="section-count">6 films</div>
 </div>
 <div class="carousel">
-<a href="https://archive.org/details/superman_the_mechanical_monsters" target="_blank" class="movie-card">
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/superman_the_mechanical_monsters" alt="Superman" loading="lazy">
 <div class="movie-year">1941</div>
@@ -179,8 +244,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Superman: Mechanical Monsters</div>
 <div class="movie-meta">Fleischer Studios</div>
 </div>
-</a>
-<a href="https://archive.org/details/BettyBoopMinnieTheMoocher" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/superman_the_mechanical_monsters" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/BettyBoopMinnieTheMoocher" alt="Betty Boop" loading="lazy">
 <div class="movie-year">1932</div>
@@ -191,8 +264,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Betty Boop: Minnie the Moocher</div>
 <div class="movie-meta">Max Fleischer</div>
 </div>
-</a>
-<a href="https://archive.org/details/Popeye_the_Sailor_Meets_Sindbad_the_Sailor" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/BettyBoopMinnieTheMoocher" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/Popeye_the_Sailor_Meets_Sindbad_the_Sailor" alt="Popeye" loading="lazy">
 <div class="movie-year">1936</div>
@@ -203,8 +284,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Popeye Meets Sindbad</div>
 <div class="movie-meta">Fleischer Studios</div>
 </div>
-</a>
-<a href="https://archive.org/details/felix_the_cat" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/Popeye_the_Sailor_Meets_Sindbad_the_Sailor" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/felix_the_cat" alt="Felix the Cat" loading="lazy">
 <div class="movie-year">1920</div>
@@ -215,8 +304,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Felix the Cat</div>
 <div class="movie-meta">Pat Sullivan</div>
 </div>
-</a>
-<a href="https://archive.org/details/SteamboatWillie" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/felix_the_cat" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/SteamboatWillie" alt="Steamboat Willie" loading="lazy">
 <div class="movie-year">1928</div>
@@ -227,8 +324,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Steamboat Willie</div>
 <div class="movie-meta">Walt Disney</div>
 </div>
-</a>
-<a href="https://archive.org/details/TheSkeletonDance" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/SteamboatWillie" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheSkeletonDance" alt="The Skeleton Dance" loading="lazy">
 <div class="movie-year">1929</div>
@@ -239,7 +344,13 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">The Skeleton Dance</div>
 <div class="movie-meta">Walt Disney</div>
 </div>
-</a>
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/TheSkeletonDance" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
 </div>
 </div>
 
@@ -249,7 +360,10 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="section-count">6 films</div>
 </div>
 <div class="carousel">
-<a href="https://archive.org/details/DetroitDreamCruise1999" target="_blank" class="movie-card">
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/DetroitDreamCruise1999" alt="Detroit Dream Cruise" loading="lazy">
 <div class="movie-year">1999</div>
@@ -260,8 +374,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Detroit Dream Cruise 1999</div>
 <div class="movie-meta">Detroit Historical</div>
 </div>
-</a>
-<a href="https://archive.org/details/HotRodGang1958" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/DetroitDreamCruise1999" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/HotRodGang1958" alt="Hot Rod Gang" loading="lazy">
 <div class="movie-year">1958</div>
@@ -272,8 +394,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Hot Rod Gang</div>
 <div class="movie-meta">American International</div>
 </div>
-</a>
-<a href="https://archive.org/details/The_Beautiful_Dream_The_Ford_Rotunda" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/HotRodGang1958" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/The_Beautiful_Dream_The_Ford_Rotunda" alt="Ford Rotunda" loading="lazy">
 <div class="movie-year">1962</div>
@@ -284,8 +414,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Ford Rotunda</div>
 <div class="movie-meta">Ford Motor</div>
 </div>
-</a>
-<a href="https://archive.org/details/GM_around_the_world" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/The_Beautiful_Dream_The_Ford_Rotunda" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/GM_around_the_world" alt="GM Around the World" loading="lazy">
 <div class="movie-year">1957</div>
@@ -296,8 +434,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">GM Around the World</div>
 <div class="movie-meta">General Motors</div>
 </div>
-</a>
-<a href="https://archive.org/details/1956_Chevrolet_Sponsored_Film" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/GM_around_the_world" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/1956_Chevrolet_Sponsored_Film" alt="1956 Chevrolet" loading="lazy">
 <div class="movie-year">1956</div>
@@ -308,8 +454,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">1956 Chevrolet</div>
 <div class="movie-meta">Chevrolet</div>
 </div>
-</a>
-<a href="https://archive.org/details/The_Magic_of_Ford" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/1956_Chevrolet_Sponsored_Film" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/The_Magic_of_Ford" alt="The Magic of Ford" loading="lazy">
 <div class="movie-year">1961</div>
@@ -320,7 +474,13 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">The Magic of Ford</div>
 <div class="movie-meta">Ford Motor</div>
 </div>
-</a>
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/The_Magic_of_Ford" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
 </div>
 </div>
 
@@ -330,7 +490,10 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="section-count">6 films</div>
 </div>
 <div class="carousel">
-<a href="https://archive.org/details/Metropolisrestored" target="_blank" class="movie-card">
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/Metropolisrestored" alt="Metropolis" loading="lazy">
 <div class="movie-year">1927</div>
@@ -341,8 +504,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Metropolis</div>
 <div class="movie-meta">Fritz Lang</div>
 </div>
-</a>
-<a href="https://archive.org/details/night_of_the_living_dead" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/Metropolisrestored" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/night_of_the_living_dead" alt="Night of the Living Dead" loading="lazy">
 <div class="movie-year">1968</div>
@@ -353,8 +524,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Night of the Living Dead</div>
 <div class="movie-meta">George Romero</div>
 </div>
-</a>
-<a href="https://archive.org/details/HisGirlFriday" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/night_of_the_living_dead" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/HisGirlFriday" alt="His Girl Friday" loading="lazy">
 <div class="movie-year">1940</div>
@@ -365,8 +544,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">His Girl Friday</div>
 <div class="movie-meta">Howard Hawks</div>
 </div>
-</a>
-<a href="https://archive.org/details/CC_1925_The_Gold_Rush" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/HisGirlFriday" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/CC_1925_The_Gold_Rush" alt="The Gold Rush" loading="lazy">
 <div class="movie-year">1925</div>
@@ -377,8 +564,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">The Gold Rush</div>
 <div class="movie-meta">Charlie Chaplin</div>
 </div>
-</a>
-<a href="https://archive.org/details/Sunrise1927" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/CC_1925_The_Gold_Rush" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/Sunrise1927" alt="Sunrise" loading="lazy">
 <div class="movie-year">1927</div>
@@ -389,8 +584,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Sunrise</div>
 <div class="movie-meta">F.W. Murnau</div>
 </div>
-</a>
-<a href="https://archive.org/details/TheCabinetOfDr.Caligari1919" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/Sunrise1927" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheCabinetOfDr.Caligari1919" alt="The Cabinet of Dr Caligari" loading="lazy">
 <div class="movie-year">1920</div>
@@ -401,7 +604,13 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">The Cabinet of Dr Caligari</div>
 <div class="movie-meta">Robert Wiene</div>
 </div>
-</a>
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/TheCabinetOfDr.Caligari1919" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
 </div>
 </div>
 
@@ -411,7 +620,10 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="section-count">6 films</div>
 </div>
 <div class="carousel">
-<a href="https://archive.org/details/NASA_Apollo_11" target="_blank" class="movie-card">
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/NASA_Apollo_11" alt="Apollo 11" loading="lazy">
 <div class="movie-year">1969</div>
@@ -422,8 +634,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Apollo 11</div>
 <div class="movie-meta">NASA</div>
 </div>
-</a>
-<a href="https://archive.org/details/Prelinger_PanamaCanal" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/NASA_Apollo_11" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/Prelinger_PanamaCanal" alt="The Panama Canal" loading="lazy">
 <div class="movie-year">1913</div>
@@ -434,8 +654,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">The Panama Canal</div>
 <div class="movie-meta">Prelinger Archives</div>
 </div>
-</a>
-<a href="https://archive.org/details/TheWorldAtWar" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/Prelinger_PanamaCanal" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/TheWorldAtWar" alt="The World at War" loading="lazy">
 <div class="movie-year">1942</div>
@@ -446,8 +674,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">The World at War</div>
 <div class="movie-meta">US Government</div>
 </div>
-</a>
-<a href="https://archive.org/details/Prelinger_DuckAndCover" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/TheWorldAtWar" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/Prelinger_DuckAndCover" alt="Duck and Cover" loading="lazy">
 <div class="movie-year">1952</div>
@@ -458,8 +694,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Duck and Cover</div>
 <div class="movie-meta">US Civil Defense</div>
 </div>
-</a>
-<a href="https://archive.org/details/NASA_Skylab" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/Prelinger_DuckAndCover" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/NASA_Skylab" alt="Skylab" loading="lazy">
 <div class="movie-year">1973</div>
@@ -470,8 +714,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Skylab</div>
 <div class="movie-meta">NASA</div>
 </div>
-</a>
-<a href="https://archive.org/details/NASA_Moonwalk_One" target="_blank" class="movie-card">
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/NASA_Skylab" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
+<details>
+<summary>
+<div class="movie-card">
 <div class="movie-poster">
 <img src="https://archive.org/services/img/NASA_Moonwalk_One" alt="Moonwalk One" loading="lazy">
 <div class="movie-year">1970</div>
@@ -482,9 +734,16 @@ footer{border-top:1px solid #2a2a3a;padding:30px 5%;text-align:center;color:#6b6
 <div class="movie-title">Moonwalk One</div>
 <div class="movie-meta">NASA</div>
 </div>
-</a>
+</div>
+</summary>
+<div class="movie-player">
+<iframe src="https://archive.org/embed/NASA_Moonwalk_One" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+</div>
+</details>
+
 </div>
 </div>
+
 </div>
 </main>
 
